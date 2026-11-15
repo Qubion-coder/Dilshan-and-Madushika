@@ -252,6 +252,7 @@ export default function StoryApp() {
                     <MapPin size={14} className="text-[#8B7355]" />
                     CINNAMON LAKESIDE
                   </p>
+                  <p className="text-[13px] sm:text-[15px] uppercase tracking-[0.2em] font-semibold text-[#8B7355]">KINGS COURT HALL</p>
                   <p className="text-[14px] sm:text-[16px] uppercase tracking-[0.15em] font-medium">COLOMBO</p>
                   <p className="text-[12px] sm:text-[14px] uppercase tracking-[0.15em] font-medium px-4">115 SIR CHITTAMPALAM A GARDINER MAWATHA, COLOMBO</p>
                 </a>
@@ -321,12 +322,12 @@ export default function StoryApp() {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 1.2 }}
-              className="w-full h-[65dvh] shrink-0 relative"
+              className="w-full shrink-0 relative"
             >
               <img
                 src="/WhatsApp Image 2026-11-14 at 19.05.45.jpeg"
                 alt="Couple"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-auto block"
               />
               <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none"></div>
             </motion.div>
@@ -466,6 +467,7 @@ export default function StoryApp() {
                   </div>
                   <div className="bg-white py-4 rounded-b-xl shadow-sm border border-white mb-4 flex flex-col items-center">
                     <p className="text-[12px] uppercase font-bold text-[#3D2B1F]">Cinnamon Lakeside</p>
+                    <p className="text-[10px] uppercase tracking-widest font-semibold text-[#8B7355] mt-1">Kings Court Hall</p>
                     <p className="text-[10px] uppercase tracking-widest text-zinc-500 mt-1">Colombo</p>
                     <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-3 px-2 text-center">115 Sir Chittampalam A Gardiner Mawatha, Colombo</p>
                     <a
