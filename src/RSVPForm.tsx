@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
+import { SHEETS_ENDPOINT, isEndpointConfigured } from "./config";
 
 export default function RSVPForm() {
-  const endpoint = "https://script.google.com/macros/s/AKfycbx7KfLqJ0YcdqvFD-igqNJc4f-NfWI-tdqb5acO1dt-fDDsdWb3rOYoxCNgWkKguz5mqw/exec";
+  const endpoint = SHEETS_ENDPOINT;
 
   const [attendance, setAttendance] = useState<"yes" | "no">("yes");
   const [name, setName] = useState<string>("");
@@ -13,9 +14,14 @@ export default function RSVPForm() {
   useEffect(() => {
     // Auto-detect name from URL
     const urlParams = new URLSearchParams(window.location.search);
-    const guestName = urlParams.get('guest');
+    const guestName = urlParams.get('guest')?.trim();
+    const prefix = urlParams.get('prefix')?.trim();
     if (guestName) {
-      setName(guestName);
+      setName(
+        prefix && !guestName.toLowerCase().startsWith(prefix.toLowerCase())
+          ? `${prefix} ${guestName}`
+          : guestName
+      );
     }
   }, []);
 
@@ -29,12 +35,13 @@ export default function RSVPForm() {
       return;
     }
 
-    if (!endpoint) {
+    if (!isEndpointConfigured) {
       setErrorMessage("RSVP saving is not configured yet.");
       return;
     }
 
     const payload = {
+      type: "rsvp",
       name: name.trim(),
       attendance,
       submittedAt: new Date().toISOString(),

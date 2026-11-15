@@ -115,7 +115,7 @@ export default function StoryApp() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 1 }}
+              transition={{ delay: 0.1, duration: 0.6 }}
               className="z-10 flex flex-col items-center gap-8"
             >
               <h1 className="text-center px-4 leading-[1.1] drop-shadow-sm">
@@ -182,7 +182,6 @@ export default function StoryApp() {
       <div className="snap-container no-scrollbar bg-paper relative text-[#3D2B1F] font-sans">
 
 
-
         {/* --- SCREEN 1: Invite Details --- */}
         <section className="snap-section relative z-10 overflow-hidden bg-transparent">
           <SectionBackground />
@@ -200,7 +199,7 @@ export default function StoryApp() {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.8, duration: 1 }}
+                    transition={{ delay: 0.2, duration: 0.6 }}
                     className="mb-6 flex flex-col items-center"
                   >
                     <p className="text-[12px] sm:text-sm uppercase tracking-[0.2em] font-bold text-[#8B7355] mb-4">
@@ -295,7 +294,7 @@ export default function StoryApp() {
 
                   <div className="flex flex-col items-center w-full mb-8">
                     <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-3 font-bold">Bride's Parents</p>
-                    <p className="serif text-xl text-[#2C2C2C] leading-relaxed text-center">Mr. H.P Kamalsiri<br/>&amp; Mrs. K.A Rohini Padmalatha</p>
+                    <p className="serif text-xl text-[#2C2C2C] leading-relaxed text-center">Mr. Kamalsiri Hewawasam<br/>&amp; Mrs. Rohini Padmalatha</p>
                   </div>
 
                   {/* Elegant Divider */}
@@ -307,11 +306,40 @@ export default function StoryApp() {
 
                   <div className="flex flex-col items-center w-full">
                     <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-3 font-bold">Groom's Parents</p>
-                    <p className="serif text-xl text-[#2C2C2C] leading-relaxed text-center">Mr. G.K Jayantha Siriwardana<br/>&amp; Mrs. P. Krishanthi Pothupitiya</p>
+                    <p className="serif text-xl text-[#2C2C2C] leading-relaxed text-center">Mr. Jayantha Siriwardana<br/>&amp; Mrs. Krishanthi Pothupitiya</p>
                   </div>
                 </div>
               </motion.div>
             </div>
+          </div>
+        </section>
+
+        {/* --- SCREEN 1.6: Couple Photo --- */}
+        <section className="snap-section relative z-10 overflow-hidden bg-white rounded-t-[2.5rem]">
+          <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center justify-start text-center">
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 1.2 }}
+              className="w-full h-[65dvh] shrink-0 relative"
+            >
+              <img
+                src="/WhatsApp Image 2026-11-14 at 19.05.45.jpeg"
+                alt="Couple"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none"></div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.3 }}
+              className="flex-1 w-full flex flex-col items-center justify-start text-center pt-2 pb-12 z-20 bg-white"
+            >
+              <h2 className="serif text-5xl sm:text-6xl md:text-7xl text-[#2C2C2C] font-normal leading-none mt-4">DILSHAN</h2>
+              <span className="script text-5xl md:text-6xl text-[#2C2C2C] my-1 opacity-80">&amp;</span>
+              <h2 className="serif text-5xl sm:text-6xl md:text-7xl text-[#2C2C2C] font-normal leading-none">MADUSHIKA</h2>
+            </motion.div>
           </div>
         </section>
 

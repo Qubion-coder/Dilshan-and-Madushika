@@ -18,6 +18,7 @@ import {
   VolumeX,
   Sparkles,
 } from "lucide-react";
+import { SHEETS_ENDPOINT, isEndpointConfigured } from "./config";
 
 // FlipCard Component with 3D Tilt Effect + Premium Mobile Tap Hint
 function FlipCard({
@@ -210,7 +211,7 @@ type GuestEntry = {
 };
 
 function RSVPForm() {
-  const endpoint = "https://script.google.com/macros/s/AKfycbx7KfLqJ0YcdqvFD-igqNJc4f-NfWI-tdqb5acO1dt-fDDsdWb3rOYoxCNgWkKguz5mqw/exec";
+  const endpoint = SHEETS_ENDPOINT;
 
   const [attendance, setAttendance] = useState<Attendance>("yes");
   const [partyType, setPartyType] = useState<PartyType>("individual");
@@ -270,12 +271,14 @@ function RSVPForm() {
       return;
     }
 
-    if (!endpoint) {
-      setErrorMessage("RSVP saving is not configured yet (missing VITE_RSVP_ENDPOINT).");
+    if (!isEndpointConfigured) {
+      setErrorMessage("RSVP saving is not configured yet (set SHEETS_ENDPOINT in src/config.ts).");
       return;
     }
 
     const payload = {
+      type: "rsvp",
+      name: guests[0]?.name ?? "",
       attendance,
       partyType,
       guestCount: isAttending ? effectiveGuestCount : 0,
@@ -1042,13 +1045,13 @@ export default function App() {
                     {/* hosting families */}
                     <div className="space-y-0.5">
                       <p className="text-[10px] sm:text-[11px] md:text-[13px] uppercase tracking-[0.3em] text-umber font-bold leading-relaxed">
-                        MR. H.P KAMALSIRI &amp; MRS. K.A ROHINI PADMALATHA
+                        MR. KAMALSIRI HEWAWASAM &amp; MRS. ROHINI PADMALATHA
                       </p>
                       <p className="text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-taupe font-medium">
                         TOGETHER WITH
                       </p>
                       <p className="text-[10px] sm:text-[11px] md:text-[13px] uppercase tracking-[0.3em] text-umber font-bold leading-relaxed">
-                        MR. G.K JAYANTHA SIRIWARDANA &amp; MRS. P. KRISHANTHI POTHUPITIYA
+                        MR. JAYANTHA SIRIWARDANA &amp; MRS. KRISHANTHI POTHUPITIYA
                       </p>
                     </div>
 

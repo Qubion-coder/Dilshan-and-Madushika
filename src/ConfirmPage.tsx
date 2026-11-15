@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Volume2, VolumeX, CheckCircle2, Users, Minus, Plus, Calendar, MapPin, Clock } from 'lucide-react';
+import { SHEETS_ENDPOINT, isEndpointConfigured } from "./config";
 
 function SectionBackground() {
   return (
@@ -29,7 +30,7 @@ export default function ConfirmPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fullInviteUrl, setFullInviteUrl] = useState<string>("/");
 
-  const endpoint = "https://script.google.com/macros/s/AKfycbx7KfLqJ0YcdqvFD-igqNJc4f-NfWI-tdqb5acO1dt-fDDsdWb3rOYoxCNgWkKguz5mqw/exec";
+  const endpoint = SHEETS_ENDPOINT;
 
   // Pre-fill name and guest count from URL query param
   useEffect(() => {
@@ -79,6 +80,7 @@ export default function ConfirmPage() {
     const effectiveGuestCount = attendance === "yes" ? Math.max(1, guestCount) : 0;
 
     const payload = {
+      type: "rsvp",
       name: name.trim(),
       attendance,
       guestCount: effectiveGuestCount,

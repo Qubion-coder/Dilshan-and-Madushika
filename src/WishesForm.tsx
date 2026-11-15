@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
+import { SHEETS_ENDPOINT, isEndpointConfigured } from "./config";
 
 export default function WishesForm() {
-  const endpoint = "https://script.google.com/macros/s/AKfycbx7KfLqJ0YcdqvFD-igqNJc4f-NfWI-tdqb5acO1dt-fDDsdWb3rOYoxCNgWkKguz5mqw/exec";
+  const endpoint = SHEETS_ENDPOINT;
 
   const [name, setName] = useState<string>("");
   const [message, setMessage] = useState<string>("");
@@ -13,9 +14,14 @@ export default function WishesForm() {
   useEffect(() => {
     // Auto-detect name from URL
     const urlParams = new URLSearchParams(window.location.search);
-    const guestName = urlParams.get('guest');
+    const guestName = urlParams.get('guest')?.trim();
+    const prefix = urlParams.get('prefix')?.trim();
     if (guestName) {
-      setName(guestName);
+      setName(
+        prefix && !guestName.toLowerCase().startsWith(prefix.toLowerCase())
+          ? `${prefix} ${guestName}`
+          : guestName
+      );
     }
   }, []);
 
@@ -34,19 +40,13 @@ export default function WishesForm() {
       return;
     }
 
-    // Since we don't have a backend yet, we'll just mock the success state if no endpoint is defined.
-    // If you add a real endpoint to .env, it will use that.
-    if (!endpoint) {
-      setSubmitting(true);
-      setTimeout(() => {
-        setSuccessMessage("Your wishes have been saved. Thank you!");
-        setMessage(""); // Clear the message on success
-        setSubmitting(false);
-      }, 1000);
+    if (!isEndpointConfigured) {
+      setErrorMessage("Wishes saving is not configured yet.");
       return;
     }
 
     const payload = {
+      type: "wish",
       name: name.trim(),
       message: message.trim(),
       submittedAt: new Date().toISOString(),
