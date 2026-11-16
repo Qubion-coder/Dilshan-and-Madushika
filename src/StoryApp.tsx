@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Clock, Volume2, VolumeX } from 'lucide-react';
+import { MapPin, Clock, Volume2, VolumeX, ChevronDown } from 'lucide-react';
 import RSVPForm from './RSVPForm'; // We'll extract RSVPForm
 import WishesForm from './WishesForm';
 
@@ -17,7 +17,7 @@ function SectionBackground() {
   );
 }
 
-export default function StoryApp() {
+export default function StoryApp({ groomSide = false }: { groomSide?: boolean }) {
   const [invitationOpened, setInvitationOpened] = useState(false);
   const [introPlayed, setIntroPlayed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -91,6 +91,53 @@ export default function StoryApp() {
   const urlParams = new URLSearchParams(window.location.search);
   const guestPrefix = urlParams.get('prefix') || '';
   const guestName = urlParams.get('guest') || '';
+
+  // Couple photo + names. Hero on the groom-side page, after Parents on the main page.
+  const coupleSection = (
+    <section className={`snap-section relative z-10 overflow-hidden bg-white ${groomSide ? "" : "rounded-t-[2.5rem]"}`}>
+      <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center justify-start text-center">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1.2 }}
+          className="w-full shrink-0 relative"
+        >
+          <img
+            src="/WhatsApp Image 2026-11-14 at 19.05.45.jpeg"
+            alt="Couple"
+            className="w-full h-auto block"
+          />
+          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none"></div>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.3 }}
+          className="flex-1 w-full flex flex-col items-center justify-start text-center pt-2 pb-12 z-20 bg-white"
+        >
+          <h2 className="serif text-5xl sm:text-6xl md:text-7xl text-[#2C2C2C] font-normal leading-none mt-4">DILSHAN</h2>
+          <span className="script text-5xl md:text-6xl text-[#2C2C2C] my-1 opacity-80">&amp;</span>
+          <h2 className="serif text-5xl sm:text-6xl md:text-7xl text-[#2C2C2C] font-normal leading-none">MADUSHIKA</h2>
+        </motion.div>
+      </div>
+      {groomSide && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 0.8 }}
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center px-4 py-2 rounded-full bg-white/70 backdrop-blur-sm text-[#8B7355] pointer-events-none"
+        >
+          <span className="text-[10px] uppercase tracking-[0.3em] font-semibold whitespace-nowrap">Scroll Down</span>
+          <motion.div
+            animate={{ y: [0, 6, 0] }}
+            transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+          >
+            <ChevronDown size={22} strokeWidth={1.5} />
+          </motion.div>
+        </motion.div>
+      )}
+    </section>
+  );
 
   return (
     <>
@@ -181,6 +228,9 @@ export default function StoryApp() {
 
       <div className="snap-container no-scrollbar bg-paper relative text-[#3D2B1F] font-sans">
 
+
+        {/* --- HERO: Couple Photo (groom side /invitation only) --- */}
+        {groomSide && coupleSection}
 
         {/* --- SCREEN 1: Invite Details --- */}
         <section className="snap-section relative z-10 overflow-hidden bg-transparent">
@@ -314,34 +364,8 @@ export default function StoryApp() {
           </div>
         </section>
 
-        {/* --- SCREEN 1.6: Couple Photo --- */}
-        <section className="snap-section relative z-10 overflow-hidden bg-white rounded-t-[2.5rem]">
-          <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center justify-start text-center">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 1.2 }}
-              className="w-full shrink-0 relative"
-            >
-              <img
-                src="/WhatsApp Image 2026-11-14 at 19.05.45.jpeg"
-                alt="Couple"
-                className="w-full h-auto block"
-              />
-              <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none"></div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.3 }}
-              className="flex-1 w-full flex flex-col items-center justify-start text-center pt-2 pb-12 z-20 bg-white"
-            >
-              <h2 className="serif text-5xl sm:text-6xl md:text-7xl text-[#2C2C2C] font-normal leading-none mt-4">DILSHAN</h2>
-              <span className="script text-5xl md:text-6xl text-[#2C2C2C] my-1 opacity-80">&amp;</span>
-              <h2 className="serif text-5xl sm:text-6xl md:text-7xl text-[#2C2C2C] font-normal leading-none">MADUSHIKA</h2>
-            </motion.div>
-          </div>
-        </section>
+        {/* --- SCREEN 1.6: Couple Photo (main site only) --- */}
+        {!groomSide && coupleSection}
 
         {/* --- SCREEN 1.75: Countdown --- */}
         <section className="snap-section relative z-10 overflow-hidden">

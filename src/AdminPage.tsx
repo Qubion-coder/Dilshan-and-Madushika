@@ -4,6 +4,7 @@ import { Copy, Link as LinkIcon, CheckCircle2 } from 'lucide-react';
 export default function AdminPage() {
   const [prefix, setPrefix] = useState('');
   const [guestName, setGuestName] = useState('');
+  const [groomSide, setGroomSide] = useState(false);
   
   const [generated, setGenerated] = useState<{
     url: string;
@@ -19,7 +20,8 @@ export default function AdminPage() {
   const handleGenerate = () => {
     if (!guestName.trim()) return;
     const trimmed = guestName.trim();
-    const url = `${window.location.origin}/?prefix=${encodeURIComponent(prefix)}&guest=${encodeURIComponent(trimmed)}`;
+    const path = groomSide ? '/invitation' : '/';
+    const url = `${window.location.origin}${path}?prefix=${encodeURIComponent(prefix)}&guest=${encodeURIComponent(trimmed)}`;
     const message = generateMessage(prefix, trimmed, url);
     setGenerated({ url, message });
   };
@@ -68,6 +70,17 @@ export default function AdminPage() {
               className="w-full p-4 border border-zinc-200 rounded-xl bg-[#FAF7F2] focus:outline-none focus:ring-2 focus:ring-[#C8B29E] font-serif text-[#3D2B1F] text-xl"
             />
           </div>
+
+          <label className="flex items-center gap-3 p-4 border border-zinc-200 rounded-xl bg-[#FAF7F2] cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={groomSide}
+              onChange={(e) => { setGroomSide(e.target.checked); setGenerated(null); }}
+              className="w-5 h-5 accent-[#8B7355] cursor-pointer"
+            />
+            <span className="text-[12px] uppercase tracking-[0.2em] font-bold text-[#8B7355]">Groom Side</span>
+            <span className="ml-auto text-[11px] text-zinc-400">{groomSide ? '/invitation' : '/'}</span>
+          </label>
 
           <button 
             onClick={handleGenerate}

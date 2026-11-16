@@ -14,6 +14,9 @@ function RootComponent() {
   if (rawPath === '/confirm' || rawPath.startsWith('/confirm')) {
     return <ConfirmPage />;
   }
+  if (rawPath === '/invitation') {
+    return <App groomSide />;
+  }
   return <App />;
 }
 
