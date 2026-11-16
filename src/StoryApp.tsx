@@ -252,7 +252,6 @@ export default function StoryApp() {
                     <MapPin size={14} className="text-[#8B7355]" />
                     CINNAMON LAKESIDE
                   </p>
-                  <p className="text-[13px] sm:text-[15px] uppercase tracking-[0.2em] font-semibold text-[#8B7355]">KINGS COURT HALL</p>
                   <p className="text-[14px] sm:text-[16px] uppercase tracking-[0.15em] font-medium">COLOMBO</p>
                   <p className="text-[12px] sm:text-[14px] uppercase tracking-[0.15em] font-medium px-4">115 SIR CHITTAMPALAM A GARDINER MAWATHA, COLOMBO</p>
                 </a>
