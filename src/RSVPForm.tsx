@@ -6,6 +6,7 @@ export default function RSVPForm() {
 
   const [attendance, setAttendance] = useState<"yes" | "no">("yes");
   const [name, setName] = useState<string>("");
+  const [guestCount, setGuestCount] = useState<number>(1);
 
   const [submitting, setSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -22,6 +23,9 @@ export default function RSVPForm() {
           ? `${prefix} ${guestName}`
           : guestName
       );
+    }
+    if (prefix && (prefix.includes("&") || prefix.toLowerCase().includes("family"))) {
+      setGuestCount(2);
     }
   }, []);
 
@@ -44,6 +48,7 @@ export default function RSVPForm() {
       type: "rsvp",
       name: name.trim(),
       attendance,
+      guestCount: attendance === "yes" ? guestCount : 0,
       submittedAt: new Date().toISOString(),
     };
 
@@ -95,6 +100,33 @@ export default function RSVPForm() {
             className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-base text-[#3D2B1F] font-serif outline-none focus:border-[#C8B29E] focus:ring-1 focus:ring-[#C8B29E]"
           />
         </div>
+
+        {attendance === "yes" && (
+          <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2">
+            <span className="text-[12px] uppercase tracking-widest font-bold text-[#8B7355]">Guest Count</span>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setGuestCount((c) => Math.max(1, c - 1))}
+                disabled={guestCount <= 1}
+                aria-label="Decrease guest count"
+                className="w-9 h-9 rounded-full border border-[#C8B29E] text-[#3D2B1F] text-lg font-bold flex items-center justify-center disabled:opacity-40"
+              >
+                −
+              </button>
+              <span className="serif text-2xl text-[#3D2B1F] w-6 text-center">{guestCount}</span>
+              <button
+                type="button"
+                onClick={() => setGuestCount((c) => Math.min(10, c + 1))}
+                disabled={guestCount >= 10}
+                aria-label="Increase guest count"
+                className="w-9 h-9 rounded-full border border-[#C8B29E] bg-[#C8B29E] text-white text-lg font-bold flex items-center justify-center disabled:opacity-40"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        )}
 
         {errorMessage && <p className="text-[12px] text-red-600 font-semibold">{errorMessage}</p>}
         {successMessage && <p className="text-[12px] text-[#8B7355] font-bold">{successMessage}</p>}

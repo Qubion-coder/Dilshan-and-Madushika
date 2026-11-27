@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Clock, Volume2, VolumeX, ChevronDown } from 'lucide-react';
+import { MapPin, Clock, Volume2, VolumeX, ChevronDown, Heart } from 'lucide-react';
 import RSVPForm from './RSVPForm'; // We'll extract RSVPForm
 import WishesForm from './WishesForm';
 
@@ -302,22 +302,28 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                     <MapPin size={14} className="text-[#8B7355]" />
                     CINNAMON LAKESIDE
                   </p>
-                  <p className="text-[14px] sm:text-[16px] uppercase tracking-[0.15em] font-medium">COLOMBO</p>
-                  <p className="text-[12px] sm:text-[14px] uppercase tracking-[0.15em] font-medium px-4">115 SIR CHITTAMPALAM A GARDINER MAWATHA, COLOMBO</p>
+                  <p className="text-[12px] sm:text-[14px] uppercase tracking-[0.15em] font-medium px-4 leading-relaxed">
+                    No 115,<br />
+                    Sir Chittampalam A Gardiner Mawatha,<br />
+                    Colombo 02
+                  </p>
                 </a>
 
-                <div className="mt-8 sm:mt-10">
-                  <p className="text-[12px] sm:text-sm uppercase tracking-[0.15em] font-bold text-[#2C2C2C]">RECEPTION TO FOLLOW</p>
-                </div>
-
-                <div className="mt-4 sm:mt-6 flex justify-center">
-                  <svg className="w-10 h-10 text-[#2C2C2C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M15 12c-1.5-1-2-2-2-4v-4l6-2v6c0 2-.5 3-2 4M9 12c1.5-1 2-2 2-4v-4l-6-2v6c0 2 .5 3 2 4M13 12v8M11 12v8M9 20h6" />
-                    <circle cx="15.5" cy="5.5" r="0.5" fill="currentColor" />
-                    <circle cx="14" cy="7.5" r="0.5" fill="currentColor" />
-                    <circle cx="8.5" cy="5.5" r="0.5" fill="currentColor" />
-                    <circle cx="10" cy="7.5" r="0.5" fill="currentColor" />
-                  </svg>
+                <div className="mt-10 sm:mt-12 flex flex-col items-center">
+                  <motion.div
+                    animate={{ scale: [1, 1.15, 1] }}
+                    transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
+                  >
+                    <Heart size={30} className="text-[#E8849B]" fill="#F4A7B9" strokeWidth={1.5} />
+                  </motion.div>
+                  <span className="mt-3 text-[11px] sm:text-[12px] uppercase tracking-[0.3em] font-semibold text-[#8B7355]">Scroll Down</span>
+                  <motion.div
+                    animate={{ y: [0, 6, 0] }}
+                    transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+                    className="text-[#8B7355]"
+                  >
+                    <ChevronDown size={22} strokeWidth={1.5} />
+                  </motion.div>
                 </div>
               </motion.div>
             </div>
@@ -343,7 +349,7 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                   <h3 className="serif text-[13px] uppercase tracking-[0.3em] text-[#3D2B1F] mb-10 font-bold">Our Families</h3>
 
                   <div className="flex flex-col items-center w-full mb-8">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-3 font-bold">Bride's Parents</p>
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-3 font-bold">Parents of the Bride</p>
                     <p className="serif text-xl text-[#2C2C2C] leading-relaxed text-center">Mr. Kamalsiri Hewawasam<br/>&amp; Mrs. Rohini Padmalatha</p>
                   </div>
 
@@ -355,7 +361,7 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                   </div>
 
                   <div className="flex flex-col items-center w-full">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-3 font-bold">Groom's Parents</p>
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 mb-3 font-bold">Parents of the Groom</p>
                     <p className="serif text-xl text-[#2C2C2C] leading-relaxed text-center">Mr. Jayantha Siriwardana<br/>&amp; Mrs. Krishanthi Pothupitiya</p>
                   </div>
                 </div>
@@ -451,7 +457,7 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                   {([
                     { time: "8:30 AM", title: "GUEST ARRIVAL" },
                     { time: "9:15 AM", title: "PORUWA CEREMONY" },
-                    { time: "12:30 PM", title: "LUNCH BUFFET & RECEPTION" },
+                    { time: "12:30 PM", title: "LUNCH BUFFET" },
                     { time: "4:00 PM", title: "GOING AWAY" },
                   ] as { time: string; title: string; sub?: string }[]).map((item, idx) => (
                     <div key={idx} className="relative z-10 bg-white/70 backdrop-blur-sm p-4 rounded-xl border border-white shadow-sm w-[85%] mx-auto">
@@ -466,7 +472,7 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
           </div>
         </section>
 
-        {/* --- SCREEN 5: The Details --- */}
+        {/* --- SCREEN 5: The Location --- */}
         <section className="snap-section relative z-10 overflow-hidden">
           <SectionBackground />
           <div className="absolute inset-0 overflow-visible flex flex-col items-center p-6 text-center">
@@ -479,20 +485,16 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
               >
                 <div className="bg-[#FAF7F2] p-8 rounded-[2rem] shadow-md border border-white">
                   <h3 className="script text-2xl sm:text-4xl text-[#8B7355] mb-1">the</h3>
-                  <h2 className="serif text-4xl tracking-[0.2em] text-[#3D2B1F] font-medium uppercase mb-6">Details</h2>
+                  <h2 className="serif text-4xl tracking-[0.2em] text-[#3D2B1F] font-medium uppercase mb-6">Location</h2>
 
                   <div className="w-full h-32 rounded-xl overflow-hidden mb-4 relative">
                     <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=900&auto=format&fit=crop" className="w-full h-full object-cover" alt="Venue" />
                   </div>
 
-                  <div className="bg-[#EAE1D3] py-2 rounded-t-xl mb-1">
-                    <p className="text-[12px] uppercase tracking-[0.2em] font-bold text-[#8B7355]">Location</p>
-                  </div>
-                  <div className="bg-white py-4 rounded-b-xl shadow-sm border border-white mb-4 flex flex-col items-center">
-                    <p className="text-[12px] uppercase font-bold text-[#3D2B1F]">Cinnamon Lakeside</p>
-                    <p className="text-[10px] uppercase tracking-widest font-semibold text-[#8B7355] mt-1">Kings Court Hall</p>
-                    <p className="text-[10px] uppercase tracking-widest text-zinc-500 mt-1">Colombo</p>
-                    <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-3 px-2 text-center">115 Sir Chittampalam A Gardiner Mawatha, Colombo</p>
+                  <div className="bg-white py-4 rounded-xl shadow-sm border border-white mb-4 flex flex-col items-center">
+                    <p className="text-[12px] uppercase font-bold text-[#3D2B1F]">Kings Court,</p>
+                    <p className="text-[11px] uppercase tracking-widest font-semibold text-[#8B7355] mt-1">Cinnamon Lakeside</p>
+                    <p className="text-[10px] uppercase tracking-widest text-zinc-500 mt-1 mb-3 px-2 text-center leading-relaxed">No. 115,<br />Sir Chittampalam A Gardiner Mawatha,<br />Colombo 02</p>
                     <a
                       href="https://maps.app.goo.gl/j8uVk8kT1eucEFhf8"
                       target="_blank"
@@ -512,25 +514,25 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
         {/* --- SCREEN 6: RSVP --- */}
         <section className="snap-section relative z-10 overflow-hidden">
           <SectionBackground />
-          <div className="absolute inset-0 overflow-visible flex flex-col items-center p-6 text-center">
-            <div className="w-full my-auto flex flex-col items-center justify-center py-10">
+          <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center px-5 py-4 text-center">
+            <div className="w-full my-auto flex flex-col items-center justify-center py-6">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1 }}
-                className="bg-white p-6 md:p-10 rounded-[2.5rem] border border-[#EAE1D3] w-full max-w-sm min-h-[80vh] h-auto flex flex-col justify-center items-center shadow-xl"
+                className="bg-white px-5 py-7 md:p-10 rounded-[2.5rem] border border-[#EAE1D3] w-full max-w-sm h-auto flex flex-col justify-center items-center shadow-xl"
               >
-                <div className="flex items-center justify-center gap-3 w-[60%] mx-auto mb-10 mt-4 md:mt-0">
+                <div className="flex items-center justify-center gap-3 w-[60%] mx-auto mb-5">
                   <div className="h-px bg-zinc-300 flex-1"></div>
                   <p className="serif text-[13px] uppercase tracking-[0.2em] font-medium text-[#2C2C2C]">PLEASE</p>
                   <div className="h-px bg-zinc-300 flex-1"></div>
                 </div>
 
-                <div className="relative mb-12 w-[85%] max-w-[260px]">
+                <div className="relative mb-6 w-[70%] max-w-[220px]">
                   <img src="/floral_rsvp.png" alt="RSVP" className="w-full h-auto object-contain mix-blend-multiply" />
                 </div>
 
-                <p className="serif text-[13px] sm:text-[15px] uppercase tracking-[0.15em] font-bold text-[#2C2C2C] mb-6">
+                <p className="serif text-[13px] sm:text-[15px] uppercase tracking-[0.15em] font-bold text-[#2C2C2C] mb-5">
                   BY DECEMBER 14, 2026
                 </p>
 
@@ -569,13 +571,6 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                   <WishesForm />
                 </div>
               </motion.div>
-
-              <div className="mt-10 mb-8 w-full text-center z-20 relative">
-                <p className="text-[#3D2B1F] drop-shadow-[0_0_10px_rgba(255,255,255,0.8)] text-[10px] font-sans tracking-widest uppercase leading-relaxed font-semibold">
-                  Want a beautiful wedding website like this? <br />
-                  Create yours with <a target="_blank" rel="noreferrer" className="text-[#8B7355] hover:text-[#3D2B1F] font-bold underline decoration-[#8B7355] underline-offset-4 transition-colors" href="https://wa.me/94707819074">invitemint</a>
-                </p>
-              </div>
             </div>
           </div>
         </section>
