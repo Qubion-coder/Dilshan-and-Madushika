@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Clock, Volume2, VolumeX, ChevronDown, Heart } from 'lucide-react';
+import { MapPin, Clock, Volume2, VolumeX, ChevronDown } from 'lucide-react';
 import RSVPForm from './RSVPForm'; // We'll extract RSVPForm
 import WishesForm from './WishesForm';
 
@@ -14,6 +14,62 @@ function SectionBackground() {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/20 to-white/60" />
     </div>
+  );
+}
+
+/** Two interlocking gold wedding rings with a 3D shine and a small diamond. */
+function WeddingRings() {
+  return (
+    <svg width="78" height="56" viewBox="0 0 78 56" aria-hidden="true" className="drop-shadow-[0_3px_4px_rgba(107,61,40,0.35)]">
+      <defs>
+        <linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFF4C8" />
+          <stop offset="25%" stopColor="#E9C46A" />
+          <stop offset="50%" stopColor="#B8860B" />
+          <stop offset="75%" stopColor="#F2D98B" />
+          <stop offset="100%" stopColor="#8B6508" />
+        </linearGradient>
+        <linearGradient id="ringGold2" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFF4C8" />
+          <stop offset="30%" stopColor="#D4A84B" />
+          <stop offset="55%" stopColor="#A67C00" />
+          <stop offset="80%" stopColor="#F5E1A4" />
+          <stop offset="100%" stopColor="#7A5A05" />
+        </linearGradient>
+        <linearGradient id="ringShine" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="diamond" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="50%" stopColor="#DCEBFF" />
+          <stop offset="100%" stopColor="#A9C8F0" />
+        </linearGradient>
+        {/* top half of the left ring, redrawn over the right ring to interlock */}
+        <clipPath id="interlock">
+          <rect x="38" y="0" width="20" height="33" />
+        </clipPath>
+      </defs>
+
+      {/* left ring */}
+      <ellipse cx="28" cy="33" rx="18" ry="17" fill="none" stroke="url(#ringGold)" strokeWidth="5" />
+      <ellipse cx="28" cy="33" rx="18" ry="17" fill="none" stroke="url(#ringShine)" strokeWidth="1.2" transform="translate(-1 -1)" />
+
+      {/* right ring */}
+      <ellipse cx="50" cy="33" rx="18" ry="17" fill="none" stroke="url(#ringGold2)" strokeWidth="5" />
+      <ellipse cx="50" cy="33" rx="18" ry="17" fill="none" stroke="url(#ringShine)" strokeWidth="1.2" transform="translate(-1 -1)" />
+
+      {/* left ring passes over the right ring at the top */}
+      <g clipPath="url(#interlock)">
+        <ellipse cx="28" cy="33" rx="18" ry="17" fill="none" stroke="url(#ringGold)" strokeWidth="5" />
+        <ellipse cx="28" cy="33" rx="18" ry="17" fill="none" stroke="url(#ringShine)" strokeWidth="1.2" transform="translate(-1 -1)" />
+      </g>
+
+      {/* diamond on the right ring */}
+      <path d="M44 14 L50 8 L56 14 L50 21 Z" fill="url(#diamond)" stroke="#8FB3E0" strokeWidth="0.6" />
+      <path d="M44 14 L56 14 M47 14 L50 8 L53 14 L50 21 Z" fill="none" stroke="#FFFFFF" strokeWidth="0.5" opacity="0.9" />
+      <circle cx="47.5" cy="11" r="0.9" fill="#FFFFFF" />
+    </svg>
   );
 }
 
@@ -302,6 +358,7 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                     <MapPin size={14} className="text-[#8B7355]" />
                     CINNAMON LAKESIDE
                   </p>
+                  <p className="text-[14px] sm:text-[16px] uppercase tracking-[0.15em] font-medium">COLOMBO</p>
                   <p className="text-[12px] sm:text-[14px] uppercase tracking-[0.15em] font-medium px-4 leading-relaxed">
                     No 115,<br />
                     Sir Chittampalam A Gardiner Mawatha,<br />
@@ -311,10 +368,10 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
 
                 <div className="mt-10 sm:mt-12 flex flex-col items-center">
                   <motion.div
-                    animate={{ scale: [1, 1.15, 1] }}
-                    transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
+                    animate={{ y: [0, -5, 0], rotate: [-4, 4, -4] }}
+                    transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
                   >
-                    <Heart size={30} className="text-[#E8849B]" fill="#F4A7B9" strokeWidth={1.5} />
+                    <WeddingRings />
                   </motion.div>
                   <span className="mt-3 text-[11px] sm:text-[12px] uppercase tracking-[0.3em] font-semibold text-[#8B7355]">Scroll Down</span>
                   <motion.div

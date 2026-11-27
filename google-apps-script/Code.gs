@@ -6,6 +6,8 @@
  *
  * Two tabs are created automatically (with headers) on the first submission:
  *   - "RSVP"   : Submitted At | Name | Attendance | Guest Count | Source
+ *                (Guest Count is 1–10, or 0 when not attending;
+ *                 Source is "Bride Side" for the main link, "Groom Side" for /invitation)
  *   - "Wishes" : Submitted At | Name | Message
  *
  * SETUP
@@ -57,8 +59,8 @@ function doPost(e) {
       sheet.appendRow([submittedAt, name, message]);
     } else {
       const attendance = String(data.attendance).toLowerCase() === 'no' ? 'Not Attending' : 'Attending';
-      const count = attendance === 'Attending' ? Number(data.guestCount || data.count || 1) : 0;
-      sheet.appendRow([submittedAt, name, attendance, count, clean_(data.source) || 'invitation']);
+      const count = attendance === 'Attending' ? guestCount_(data.guestCount || data.count) : 0;
+      sheet.appendRow([submittedAt, name, attendance, count, sourceLabel_(data.source)]);
     }
 
     return json_({ ok: true, type: type });
@@ -118,6 +120,22 @@ function getSheet_(type) {
     if (type === 'wish') sheet.setColumnWidth(3, 450);
   }
   return sheet;
+}
+
+/** Guest count from the RSVP form: a whole number from 1 to 10 (defaults to 1). */
+function guestCount_(value) {
+  const n = Math.round(Number(value));
+  if (!isFinite(n) || n < 1) return 1;
+  return Math.min(n, 10);
+}
+
+/** Which link the guest used: main site = Bride Side, /invitation = Groom Side. */
+function sourceLabel_(value) {
+  const v = String(value || '').toLowerCase();
+  if (v === 'groom' || v === 'groom_side') return 'Groom Side';
+  if (v === 'bride' || v === 'bride_side') return 'Bride Side';
+  if (v === 'confirm_page') return 'Confirm Page';
+  return clean_(value) || 'Invitation';
 }
 
 function formatDate_(value) {

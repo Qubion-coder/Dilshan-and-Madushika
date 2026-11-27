@@ -49,6 +49,7 @@ export default function RSVPForm() {
       name: name.trim(),
       attendance,
       guestCount: attendance === "yes" ? guestCount : 0,
+      source: window.location.pathname.toLowerCase().startsWith("/invitation") ? "groom_side" : "bride_side",
       submittedAt: new Date().toISOString(),
     };
 
