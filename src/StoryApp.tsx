@@ -291,8 +291,8 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
         {/* --- SCREEN 1: Invite Details --- */}
         <section className="snap-section relative z-10 overflow-hidden bg-transparent">
           <SectionBackground />
-          <div className="absolute inset-0 overflow-visible flex flex-col items-center p-6 text-center">
-            <div className="w-full my-auto flex flex-col items-center justify-center py-10">
+          <div className="absolute inset-0 overflow-y-auto no-scrollbar flex flex-col items-center px-6 py-4 text-center">
+            <div className={`w-full my-auto flex flex-col items-center justify-center ${guestName ? "py-4" : "py-10"}`}>
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -306,15 +306,15 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.6 }}
-                    className="mb-6 flex flex-col items-center"
+                    className="mb-3 flex flex-col items-center"
                   >
-                    <p className="text-[12px] sm:text-sm uppercase tracking-[0.2em] font-bold text-[#8B7355] mb-4">
+                    <p className="text-[12px] sm:text-sm uppercase tracking-[0.2em] font-bold text-[#8B7355] mb-2">
                       WE CORDIALLY INVITE
                     </p>
-                    <p className="script text-2xl sm:text-4xl text-[#3D2B1F] drop-shadow-sm mb-4 text-center px-4">
+                    <p className="script text-2xl sm:text-4xl text-[#3D2B1F] drop-shadow-sm mb-2 text-center px-4">
                       {guestPrefix ? `${guestPrefix} ${guestName}` : guestName}
                     </p>
-                    <div className="h-px w-16 bg-[#3D2B1F]/50 mb-6"></div>
+                    <div className="h-px w-16 bg-[#3D2B1F]/50 mb-3"></div>
                     <p className="text-[12px] sm:text-sm uppercase tracking-[0.2em] font-medium text-[#2C2C2C] mb-2 sm:mb-4">
                       TO CELEBRATE OUR
                     </p>
@@ -330,17 +330,17 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                   </>
                 )}
 
-                <h1 className="script text-6xl sm:text-[7rem] text-[#2C2C2C] mb-8 sm:mb-12 drop-shadow-sm font-normal">
+                <h1 className={`script text-[#2C2C2C] drop-shadow-sm font-normal ${guestName ? "text-5xl sm:text-[6rem] mb-4 sm:mb-8" : "text-6xl sm:text-[7rem] mb-8 sm:mb-12"}`}>
                   Wedding
                 </h1>
 
-                <div className="flex flex-col items-center w-full mb-8 sm:mb-10">
+                <div className={`flex flex-col items-center w-full ${guestName ? "mb-4 sm:mb-8" : "mb-8 sm:mb-10"}`}>
                   <p className="text-[18px] sm:text-[22px] uppercase tracking-widest text-[#2C2C2C] font-bold mb-2">JANUARY</p>
                   <div className="flex items-center justify-center w-full gap-4">
                     <div className="flex-1 text-right border-y border-[#2C2C2C]/30 py-2">
                       <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#2C2C2C] font-bold">THURSDAY</p>
                     </div>
-                    <p className="serif text-[5.5rem] sm:text-[7rem] font-medium text-[#2C2C2C] leading-none px-1">14</p>
+                    <p className={`serif font-medium text-[#2C2C2C] leading-none px-1 ${guestName ? "text-[4.5rem] sm:text-[6rem]" : "text-[5.5rem] sm:text-[7rem]"}`}>14</p>
                     <div className="flex-1 text-left border-y border-[#2C2C2C]/30 py-2">
                       <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#2C2C2C] font-bold">AT 9:00 AM</p>
                     </div>
@@ -366,7 +366,7 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                   </p>
                 </a>
 
-                <div className="mt-10 sm:mt-12 flex flex-col items-center">
+                <div className={`flex flex-col items-center ${guestName ? "mt-5 sm:mt-8" : "mt-10 sm:mt-12"}`}>
                   <motion.div
                     animate={{ y: [0, -5, 0], rotate: [-4, 4, -4] }}
                     transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
