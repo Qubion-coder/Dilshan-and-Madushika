@@ -308,44 +308,44 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                     transition={{ delay: 0.2, duration: 0.6 }}
                     className="mb-3 flex flex-col items-center"
                   >
-                    <p className="text-[12px] sm:text-sm uppercase tracking-[0.2em] font-bold text-[#8B7355] mb-1">
+                    <p className="text-[13px] sm:text-sm uppercase tracking-[0.2em] font-bold text-[#8B7355] mb-1">
                       WE CORDIALLY INVITE
                     </p>
-                    <p className="script text-2xl sm:text-4xl text-[#3D2B1F] drop-shadow-sm mb-2 text-center px-4">
+                    <p className="script text-[1.75rem] sm:text-4xl text-[#3D2B1F] drop-shadow-sm mb-2 text-center px-4">
                       {guestPrefix ? `${guestPrefix} ${guestName}` : guestName}
                     </p>
                     <div className="h-px w-16 bg-[#3D2B1F]/50 mb-3"></div>
-                    <p className="text-[12px] sm:text-sm uppercase tracking-[0.2em] font-medium text-[#2C2C2C] mb-2 sm:mb-4">
+                    <p className="text-[13px] sm:text-sm uppercase tracking-[0.2em] font-medium text-[#2C2C2C] mb-2 sm:mb-4">
                       TO CELEBRATE OUR
                     </p>
                   </motion.div>
                 ) : (
                   <>
-                    <p className="text-[12px] sm:text-sm uppercase tracking-[0.2em] font-medium text-[#2C2C2C] mb-1">
+                    <p className="text-[13px] sm:text-sm uppercase tracking-[0.2em] font-medium text-[#2C2C2C] mb-1">
                       INVITE YOU TO CELEBRATE
                     </p>
-                    <p className="text-[12px] sm:text-sm uppercase tracking-[0.2em] font-medium text-[#2C2C2C] mb-2 sm:mb-4">
+                    <p className="text-[13px] sm:text-sm uppercase tracking-[0.2em] font-medium text-[#2C2C2C] mb-2 sm:mb-4">
                       OUR
                     </p>
                   </>
                 )}
 
-                <h1 className={`script text-[#2C2C2C] drop-shadow-sm font-normal ${guestName ? "text-[3.25rem] sm:text-[6rem] mb-3 sm:mb-8" : "text-[3.5rem] sm:text-[7rem] mb-6 sm:mb-12"}`}>
+                <h1 className={`script text-[#2C2C2C] drop-shadow-sm font-normal ${guestName ? "text-[3.5rem] sm:text-[6rem] mb-3 sm:mb-8" : "text-[3.9rem] sm:text-[7rem] mb-6 sm:mb-12"}`}>
                   Wedding
                 </h1>
 
                 <div className={`flex flex-col items-center w-full ${guestName ? "mb-3 sm:mb-8" : "mb-6 sm:mb-10"}`}>
-                  <p className="text-[17px] sm:text-[22px] uppercase tracking-widest text-[#2C2C2C] font-bold mb-1">JANUARY</p>
+                  <p className="text-[19px] sm:text-[22px] uppercase tracking-widest text-[#2C2C2C] font-bold mb-1">JANUARY</p>
                   <div className="flex items-center justify-center w-full gap-4">
                     <div className="flex-1 text-right border-y border-[#2C2C2C]/30 py-2">
-                      <p className="text-[13px] sm:text-[16px] uppercase tracking-widest text-[#2C2C2C] font-bold">THURSDAY</p>
+                      <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#2C2C2C] font-bold">THURSDAY</p>
                     </div>
-                    <p className={`serif font-medium text-[#2C2C2C] leading-none px-1 ${guestName ? "text-[4.25rem] sm:text-[6rem]" : "text-[5rem] sm:text-[7rem]"}`}>14</p>
+                    <p className={`serif font-medium text-[#2C2C2C] leading-none px-1 ${guestName ? "text-[4.75rem] sm:text-[6rem]" : "text-[5.5rem] sm:text-[7rem]"}`}>14</p>
                     <div className="flex-1 text-left border-y border-[#2C2C2C]/30 py-2">
-                      <p className="text-[13px] sm:text-[16px] uppercase tracking-widest text-[#2C2C2C] font-bold">AT 9:00 AM</p>
+                      <p className="text-[14px] sm:text-[16px] uppercase tracking-widest text-[#2C2C2C] font-bold">AT 9:00 AM</p>
                     </div>
                   </div>
-                  <p className="text-[17px] sm:text-[22px] uppercase tracking-widest text-[#2C2C2C] font-bold mt-1">2027</p>
+                  <p className="text-[19px] sm:text-[22px] uppercase tracking-widest text-[#2C2C2C] font-bold mt-1">2027</p>
                 </div>
 
                 <a
@@ -354,12 +354,12 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                   rel="noopener noreferrer"
                   className="space-y-1 mt-1 sm:mt-4 text-[#2C2C2C] hover:opacity-70 transition-opacity block"
                 >
-                  <p className="text-[15px] sm:text-[18px] uppercase tracking-widest font-bold flex items-center justify-center gap-1.5">
-                    <MapPin size={14} className="text-[#8B7355]" />
+                  <p className="text-[16px] sm:text-[18px] uppercase tracking-widest font-bold flex items-center justify-center gap-1.5">
+                    <MapPin size={15} className="text-[#8B7355]" />
                     CINNAMON LAKESIDE
                   </p>
-                  <p className="text-[13px] sm:text-[16px] uppercase tracking-[0.15em] font-medium">COLOMBO</p>
-                  <p className="text-[11px] sm:text-[13px] uppercase tracking-[0.06em] sm:tracking-[0.12em] font-medium leading-snug whitespace-nowrap">
+                  <p className="text-[14px] sm:text-[16px] uppercase tracking-[0.15em] font-medium">COLOMBO</p>
+                  <p className="text-[12px] sm:text-[13px] uppercase tracking-[0.04em] sm:tracking-[0.12em] font-medium leading-snug whitespace-nowrap">
                     No 115,<br />
                     Sir Chittampalam A Gardiner Mawatha,<br />
                     Colombo 02
@@ -373,7 +373,7 @@ export default function StoryApp({ groomSide = false }: { groomSide?: boolean })
                   >
                     <WeddingRings />
                   </motion.div>
-                  <span className="mt-1 text-[11px] sm:text-[12px] uppercase tracking-[0.3em] font-semibold text-[#8B7355]">Scroll Down</span>
+                  <span className="mt-1 text-[12px] sm:text-[12px] uppercase tracking-[0.3em] font-semibold text-[#8B7355]">Scroll Down</span>
                   <motion.div
                     animate={{ y: [0, 6, 0] }}
                     transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
